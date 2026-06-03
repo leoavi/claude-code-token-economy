@@ -146,6 +146,11 @@ $conds = @(@{id='control';append=''}, @{id='effort-low';append='';effort='low'})
 
 → A paste-ready version of all this lives in **[INSTRUCTION.md](INSTRUCTION.md)**.
 
+**Real-world check:** pointing the harness at a real production project showed its
+project-level CLAUDE.md + custom agents add **+70% context per turn** (and ~2× to open a
+session) — see FINDINGS. The biggest lever there is exactly the study's: continuous
+sessions + a leaner always-loaded context.
+
 ---
 
 ## Repo structure

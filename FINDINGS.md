@@ -231,6 +231,31 @@ rastrear-responsavel (cross-reference across 8 files / ~320 lines), warm regime,
 
 ---
 
+## Applying it — context overhead of a real project (case study)
+
+To check the central finding outside synthetic tasks, we pointed the harness at a real
+production project (a Next.js app with a ~16 KB project-level CLAUDE.md and ~10 custom
+agents — not named here). A trivial "say ok" prompt, clean dir vs the project dir, warm
+regime, `--tools ''`:
+
+| | clean dir | real project | Δ |
+|---|---|---|---|
+| context re-read / turn (cacheRead) | 10,195 tok | 17,358 tok | **+7,163 (+70%)** |
+| cost / turn (warm) | $0.00363 | $0.00578 | **+59%** |
+| opening the session (cold) | $0.028 | $0.055 | **~2×** |
+
+Rock-steady trial to trial. The project adds **~7.2k tokens to every turn** (its CLAUDE.md
+plus agent/command metadata in the system prompt), and **opening a session there costs
+nearly double**.
+
+This confirms the meta-finding in the wild: **the dominant cost is loaded context, not
+output.** The fixes that pay off are exactly the study's — **continuous sessions** (don't
+re-pay the cold cache, ~2× here) and **trimming the always-loaded project CLAUDE.md**
+(move stable reference into on-demand skills). A 16 KB project CLAUDE.md is a textbook
+case: ~4k tokens charged on every single turn.
+
+---
+
 ## Status
 
 - ✅ **Phase 0** — harness validated and robust (retry, cache control via warmup, token drivers,

@@ -101,3 +101,10 @@ can invert the conclusion.
   and is a stable floor (~19 tok, cvPct 0%). Absolute numbers are unstable even within one
   environment; only same-moment comparisons hold.
 - Added `INSTRUCTION.md` (distilled, paste-ready) + MIT `LICENSE`.
+
+## 2026-06-02 — Applied to a real project (case study)
+
+- Pointed the harness at a real production project (anonymized — not named): measured its
+  context overhead vs a clean dir. The project adds **~7.2k tokens/turn** (its 16 KB project
+  CLAUDE.md + ~10 custom agents) and **~2× cold cost** to open a session (+70% cacheRead,
+  +59% $/turn). Confirms the meta-finding in the wild. Documented (anonymized) in FINDINGS.
