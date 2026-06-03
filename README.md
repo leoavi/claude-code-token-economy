@@ -144,6 +144,8 @@ $conds = @(@{id='control';append=''}, @{id='effort-low';append='';effort='low'})
    calibrate: aggressive conciseness saves more but may cost clarity.
 4. **Don't micro-optimize read/search** — Claude is already frugal; the gain is marginal.
 
+→ A paste-ready version of all this lives in **[INSTRUCTION.md](INSTRUCTION.md)**.
+
 ---
 
 ## Repo structure
@@ -156,6 +158,8 @@ FINDINGS.md     findings by phase (the "what")
 JOURNAL.md      chronological log (the "how I got here")
 LEVERS.md       lever catalog by regime
 caveman.html    single-page visual summary
+INSTRUCTION.md  the distilled, paste-ready takeaways
+LICENSE         MIT
 ```
 
 ## Scientific honesty (limitations)
@@ -166,9 +170,10 @@ caveman.html    single-page visual summary
 - **Synthetic tasks** (sanitized analogs), n=5, Sonnet 4.6. Winners deserve confirmation in your
   own environment — that's what the harness is for, reusable.
 - **Subjective quality** is measured by a fallible judge (see meta-lesson 1).
-- **The default drifts.** Between two sessions the same control prompt went from 144 to 19 output
-  tokens (no lever, same model/version) — so output-lever gains (effort, conciseness) are contingent
-  on the prevailing default. Re-measure in your own current session before trusting a percentage.
+- **The default oscillates.** The same control prompt swung between ~19 and ~142 output tokens
+  across sessions and even across trials (no lever, same model/version). `effort-low` is a stable
+  floor (~19 tok), so it saves −30% when the default is verbose and never costs more when it's terse.
+  Still: re-measure in your own current session before trusting a percentage.
 
 ---
 

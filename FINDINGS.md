@@ -188,15 +188,31 @@ worse (noise; it sometimes elaborates while processing the instruction). By mech
 the answer still holds — effort-low and conciseness both attack output verbosity, so
 they are redundant — but this run couldn't confirm it.
 
-### ★ Drift finding: the DEFAULT behavior changed between sessions
+### ★ Instability finding: the default OSCILLATES (it doesn't drift one way)
 
-The control of faturamento-filial (same prompt, model, CLI version) produced
-**144 tok / $0.0061** in every pre-reboot battery and **19 tok / $0.0043** afterward.
-The verbose default that effort-low used to cut (−31%) was GONE — the new default is
-already terse (≈ the old effort-low). **A lever's % gain is contingent on the prevailing
-default, which is NOT stable over time.** This is the strongest evidence in the project
-that absolute numbers drift; only same-moment comparisons hold, and output-lever gains
-must be re-measured against the current default.
+First read (post-reboot Phase 3): the control of faturamento-filial produced **19 tok**,
+vs **144 tok** in every pre-reboot battery — same prompt/model/version. It looked like a
+permanent drift to terse.
+
+A re-check an hour later overturned that: control was back to **~142 tok**, and within that
+single battery 4 trials gave ~142 and 1 gave 19. **The default OSCILLATES** between terse
+(~19 tok) and verbose (~142 tok) across sessions and even across trials, with no controllable cause.
+
+What this means for `effort-low`, re-measured against today's (verbose) default:
+
+| task | control | effort-low | Δ |
+|---|---|---|---|
+| faturamento-filial | $0.00611 (~142 tok) | $0.00427 (19 tok) | **−30%** |
+| frete-liquido | $0.00936 (354 tok) | $0.00653 (164 tok) | **−30%** |
+
+`effort-low` is a **stable floor**: it always produces ~19 tok / $0.0043 (cvPct 0%). The
+**control** is what oscillates above it. So effort-low **saves when the default is verbose
+(−30%) and never costs more when it is terse** — it both economizes and *stabilizes* cost.
+The Phase 3 "no gain" was just a moment when the default happened to be terse.
+
+**The deeper lesson stands and is stronger:** absolute numbers are not merely
+non-reproducible across environments — they are **unstable within the same one**. Only
+same-moment control-vs-lever comparisons hold.
 
 ### `menos-turnos` / `delegar` (heavy agentic task) — no gain
 

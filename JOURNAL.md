@@ -95,6 +95,9 @@ can invert the conclusion.
   sessions (see drift), so there was no verbosity left to cut.
 - **`menos-turnos` / `delegar`: no gain** on a heavy cross-reference task; `delegar` is
   counterproductive (the subagent pays its own context cache, ~3.5× that run).
-- **★ Drift:** control of faturamento went 144→19 tok (same prompt/model/version) between
-  sessions. effort-low's −31% was measured against a verbose default that vanished. Absolute
-  numbers drift; output-lever gains are contingent on the current default.
+- **★ Oscillation (corrected):** the default doesn't drift one way — it OSCILLATES. control of
+  faturamento read 19 tok in Phase 3, then ~142 again an hour later (even varying trial-to-trial).
+  A re-check confirmed `effort-low` still cuts −30% against a verbose default (faturamento + frete)
+  and is a stable floor (~19 tok, cvPct 0%). Absolute numbers are unstable even within one
+  environment; only same-moment comparisons hold.
+- Added `INSTRUCTION.md` (distilled, paste-ready) + MIT `LICENSE`.
