@@ -1,0 +1,4 @@
+Há exatamente UM registro com status:CRITICO entre os arquivos viagens-*.txt deste diretório. Descubra a filial (campo "filial") desse registro e responda o NOME do responsável por essa filial, conforme listado em responsaveis.txt.
+
+Responda apenas no formato exato:
+RESPONSAVEL: <nome completo>

@@ -82,4 +82,19 @@ can invert the conclusion.
 - Phase 3 (combine winners) skipped — effort-low + conciseness are redundant (both cut verbosity).
 - Generated `README.md` and `caveman.html` (Contech design system). Translated docs to English
   for the public repo; task prompts and PowerShell comments kept in pt-BR (experiment data + code).
-- Git init + initial commit. Pending: publication (push to a GitHub remote) — user's call.
+- Git init + initial commit. Published: https://github.com/leoavi/claude-code-token-economy (public).
+
+## 2026-06-02 — Workflow pass + late levers (post-reboot)
+
+- Translation review run as a **5-agent workflow** (one native editor per file): 12 surgical
+  fixes, all docs rated excellent. Committed + pushed.
+- Ran the remaining experiments via the harness (measurement must stay sequential/cache-controlled,
+  so a parallel workflow would violate the methodology). A machine reboot killed the first run;
+  re-ran clean.
+- **Phase 3 (combine effort-low + conciso): inconclusive** — the default went terse between
+  sessions (see drift), so there was no verbosity left to cut.
+- **`menos-turnos` / `delegar`: no gain** on a heavy cross-reference task; `delegar` is
+  counterproductive (the subagent pays its own context cache, ~3.5× that run).
+- **★ Drift:** control of faturamento went 144→19 tok (same prompt/model/version) between
+  sessions. effort-low's −31% was measured against a verbose default that vanished. Absolute
+  numbers drift; output-lever gains are contingent on the current default.

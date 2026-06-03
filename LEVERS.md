@@ -16,8 +16,8 @@ Mechanism:
 | `nao-ecoar` | append | "don't repeat data/files already in context" cuts output | to test |
 | `leitura-alvo` | append | ~7% in exploration; default already frugal | ◑ modest gain |
 | `busca-limitada` | append | ~7% in exploration; default already frugal | ◑ modest gain |
-| `menos-turnos` | append | "batch actions; minimize round-trips" → fewer turns re-paying context | to test |
-| `delegar-subagente` | append | "delegate broad searches to a subagent" keeps the dump out of the main context | to test |
+| `menos-turnos` | append | ~null (−2%, noise) on a heavy multi-file task; Claude already batches turns | ⬜ no gain |
+| `delegar-subagente` | append | counterproductive: when it delegates, the subagent pays its own context cache (~3.5× that run) | ⬜ counterproductive (small/medium tasks) |
 
 ## ❄️ Cold regime — base-context cache-creation dominates turn 1
 

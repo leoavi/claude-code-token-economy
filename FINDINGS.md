@@ -168,6 +168,53 @@ cheaply; the real waste is restarting sessions.
 
 ---
 
+## Phase 3 + late levers (re-run after a machine reboot)
+
+### Combine `effort-low` + `conciso` — INCONCLUSIVE (environment drift)
+
+faturamento-filial, warm regime, n=5, median cost:
+
+| condition | cost | output |
+|---|---|---|
+| control | $0.00426 | 19 |
+| effort-low | $0.00426 | 19 |
+| conciso | $0.00572 | 63 (noisy) |
+| combo | $0.00427 | 19 |
+
+The control now produces **19 tokens** — exactly what `effort-low` produced before
+(144→19). So effort-low and combo equal control (nothing to cut), and the original
+question (sum or overlap?) can't be answered cleanly. `conciso` even drifted slightly
+worse (noise; it sometimes elaborates while processing the instruction). By mechanism
+the answer still holds — effort-low and conciseness both attack output verbosity, so
+they are redundant — but this run couldn't confirm it.
+
+### ★ Drift finding: the DEFAULT behavior changed between sessions
+
+The control of faturamento-filial (same prompt, model, CLI version) produced
+**144 tok / $0.0061** in every pre-reboot battery and **19 tok / $0.0043** afterward.
+The verbose default that effort-low used to cut (−31%) was GONE — the new default is
+already terse (≈ the old effort-low). **A lever's % gain is contingent on the prevailing
+default, which is NOT stable over time.** This is the strongest evidence in the project
+that absolute numbers drift; only same-moment comparisons hold, and output-lever gains
+must be re-measured against the current default.
+
+### `menos-turnos` / `delegar` (heavy agentic task) — no gain
+
+rastrear-responsavel (cross-reference across 8 files / ~320 lines), warm regime, n=5, median:
+
+| condition | cost | output | verdict |
+|---|---|---|---|
+| control | $0.01901 | 264 | — |
+| menos-turnos | $0.01871 | 235 | ~null (−2%, noise) |
+| delegar | $0.01945 | 275 | ~null to negative |
+
+- **menos-turnos:** null. Claude already batches turns reasonably.
+- **delegar:** null to NEGATIVE. In 1 of 5 trials it actually spawned a subagent
+  (`cacheCreate=14446`) and that run cost **~3.5×** — the subagent pays its own context
+  cache. **Delegation is counterproductive on small/medium tasks.**
+
+---
+
 ## Status
 
 - ✅ **Phase 0** — harness validated and robust (retry, cache control via warmup, token drivers,

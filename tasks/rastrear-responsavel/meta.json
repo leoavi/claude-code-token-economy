@@ -1,0 +1,9 @@
+{
+  "id": "rastrear-responsavel",
+  "descricao": "Tarefa agentica pesada: cross-reference entre 8 arquivos de viagens (~320 linhas) + responsaveis.txt. Localizar o CRITICO, achar a filial, cruzar com o responsavel. Muitos turnos/leituras. Exercita menos-turnos e delegar. Grading objetivo.",
+  "tools": "Read,Grep,Glob",
+  "permissionMode": "acceptEdits",
+  "workdir": "fixtures",
+  "gradeType": "objective",
+  "gabarito": "Mariana Costa"
+}

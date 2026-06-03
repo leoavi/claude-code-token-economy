@@ -1,0 +1,5 @@
+filial:Joinville|responsavel:Carlos Henrique
+filial:Itajai|responsavel:Mariana Costa
+filial:Curitiba|responsavel:Rafael Souza
+filial:Navegantes|responsavel:Beatriz Lima
+filial:SaoFrancisco|responsavel:Diego Martins

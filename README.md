@@ -166,6 +166,9 @@ caveman.html    single-page visual summary
 - **Synthetic tasks** (sanitized analogs), n=5, Sonnet 4.6. Winners deserve confirmation in your
   own environment — that's what the harness is for, reusable.
 - **Subjective quality** is measured by a fallible judge (see meta-lesson 1).
+- **The default drifts.** Between two sessions the same control prompt went from 144 to 19 output
+  tokens (no lever, same model/version) — so output-lever gains (effort, conciseness) are contingent
+  on the prevailing default. Re-measure in your own current session before trusting a percentage.
 
 ---
 
