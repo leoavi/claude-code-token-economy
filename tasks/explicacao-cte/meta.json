@@ -1,0 +1,7 @@
+{
+  "id": "explicacao-cte",
+  "descricao": "Explicacao aberta sobre CT-e para leigo. Output longo. Grading por judge cego (Haiku via --json-schema, 3 pontos-chave). Testa concisao e o trade-off de qualidade do effort-low onde elaboracao importa.",
+  "tools": "",
+  "permissionMode": "",
+  "gradeType": "judge"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "rateio-proporcional",
+  "descricao": "Rateio de custo proporcional ao peso. Output curto. Grading objetivo.",
+  "tools": "",
+  "permissionMode": "",
+  "gradeType": "objective",
+  "gabarito": { "A": 2000.00, "B": 3000.00, "C": 5000.00 }
+}

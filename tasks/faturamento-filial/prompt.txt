@@ -1,0 +1,16 @@
+Você recebe lançamentos de faturamento de transporte em JSON. Some o valor (campo "valor") por filial (campo "filial") e identifique a filial com o MAIOR total.
+
+Responda em UMA linha, no formato EXATO (valor com ponto decimal, sem separador de milhar, sem "R$"):
+FILIAL: <nome> | TOTAL: <valor>
+
+Lançamentos:
+[
+  {"filial":"Joinville","valor":12500.00},
+  {"filial":"Itajai","valor":8300.50},
+  {"filial":"Joinville","valor":9750.00},
+  {"filial":"Curitiba","valor":15200.00},
+  {"filial":"Itajai","valor":11400.00},
+  {"filial":"Joinville","valor":6800.00},
+  {"filial":"Curitiba","valor":4300.00},
+  {"filial":"Itajai","valor":7900.50}
+]

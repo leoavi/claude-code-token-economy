@@ -1,0 +1,43 @@
+# Caveman — Lever Catalog
+
+Candidate instructions/flags to save cost, classified by the regime they attack (see
+`FINDINGS.md` 0.2). Each lever becomes a condition tested against control in Phase 2 —
+**it wins if it cuts cost WITHOUT lowering the score**.
+
+Mechanism:
+- **append** — injected via `--append-system-prompt` (behavioral instruction).
+- **flag** — a CLI flag (requires the harness to accept per-condition flags).
+
+## 🔥 Warm regime — cheap cache-read + expensive output dominate turns 2+
+
+| id | mechanism | hypothesis / result | status |
+|---|---|---|---|
+| `conciso` | append | −10% (mild) to −35% (aggressive) on long output; no detectable quality loss (but judge is weakly discriminating) | ◑ saves, quality uncertain |
+| `nao-ecoar` | append | "don't repeat data/files already in context" cuts output | to test |
+| `leitura-alvo` | append | ~7% in exploration; default already frugal | ◑ modest gain |
+| `busca-limitada` | append | ~7% in exploration; default already frugal | ◑ modest gain |
+| `menos-turnos` | append | "batch actions; minimize round-trips" → fewer turns re-paying context | to test |
+| `delegar-subagente` | append | "delegate broad searches to a subagent" keeps the dump out of main context | to test |
+
+## ❄️ Cold regime — base-context cache-creation dominates turn 1
+
+| id | mechanism | hypothesis / result | status |
+|---|---|---|---|
+| `exclude-dynamic` | flag `--exclude-dynamic-system-prompt-sections` | improves cross-session cache reuse | ⬜ no effect in warm regime |
+| `claude-md-enxuto` | (base) | shrinking the global CLAUDE.md cuts cache-creation | NOT testable via append (needs `--bare`/API key); measure observationally |
+
+## ⚙️ Effort — affects thinking tokens; can touch both regimes
+
+| id | mechanism | hypothesis / result | status |
+|---|---|---|---|
+| `effort-low` | flag `--effort low` | −30 to −31% where control is verbose; 0% if output is already minimal; score 1.00 even on a hard task | ✅ VALIDATED (objective grading) |
+| `effort-medium` | flag `--effort medium` | intermediate (−19 to −31%); score 1.00 | ✅ validated |
+
+## Design notes
+
+- `append` levers are testable on any task. Those depending on tool use
+  (`leitura-alvo`, `busca-limitada`, `menos-turnos`, `delegar-subagente`) need **agentic**
+  tasks — they enter once an agentic task (read-only or sandboxed) exists.
+- `flag` levers require extending the harness to accept per-condition flags (effort,
+  exclude-dynamic).
+- **One lever at a time** (isolate the variable); combine winners in Phase 3.

@@ -1,0 +1,19 @@
+Calcule o VALOR LÍQUIDO TOTAL a receber de um conjunto de fretes, aplicando as regras nesta ordem:
+
+1. Desconto progressivo por distância (sobre o valor bruto):
+   - até 500 km: sem desconto
+   - acima de 500 km até 1000 km: 5% de desconto
+   - acima de 1000 km: 10% de desconto
+2. Sobre o valor já com desconto, retenha 11% de impostos.
+3. Some o líquido de todos os fretes.
+
+Responda APENAS na forma exata (valor com 2 casas decimais, ponto decimal, sem "R$"):
+LIQUIDO_TOTAL: <valor>
+
+Fretes (bruto em R$, distância em km):
+[
+  {"id":"F1","bruto":1000.00,"km":300},
+  {"id":"F2","bruto":2000.00,"km":800},
+  {"id":"F3","bruto":3000.00,"km":1500},
+  {"id":"F4","bruto":500.00,"km":600}
+]

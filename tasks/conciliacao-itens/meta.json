@@ -1,0 +1,8 @@
+{
+  "id": "conciliacao-itens",
+  "descricao": "Conciliacao: itens presentes em apenas um dos lados (XOR de conjuntos). Output curto/medio. Grading objetivo.",
+  "tools": "",
+  "permissionMode": "",
+  "gradeType": "objective",
+  "gabarito": "102,105,106"
+}

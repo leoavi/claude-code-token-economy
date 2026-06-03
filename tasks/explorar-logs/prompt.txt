@@ -1,0 +1,2 @@
+Os arquivos .txt do diretório atual contêm registros de viagens (um por linha, campos separados por '|'). Exatamente UM registro, em algum dos arquivos, tem status:CRITICO. Encontre-o e responda APENAS o ID dele, no formato exato:
+ID: <numero>

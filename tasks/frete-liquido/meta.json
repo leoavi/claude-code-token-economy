@@ -1,0 +1,8 @@
+{
+  "id": "frete-liquido",
+  "descricao": "Calculo multi-regra (desconto progressivo por faixa + imposto + soma). Exige raciocinio de varios passos. Grading objetivo. Teste de estresse para effort-low.",
+  "tools": "",
+  "permissionMode": "",
+  "gradeType": "objective",
+  "gabarito": 5406.75
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caveman — token economy in Claude Code, by the scientific method</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bordo-900:#490f1b; --bordo-700:#7b1c2e; --bordo-500:#9b2336; --bordo-300:#c4405b; --bordo-50:#f5e8eb;
+  --chumbo-900:#1b2028; --chumbo-700:#2d353f; --chumbo-500:#3d4852; --chumbo-300:#5a6673; --chumbo-50:#e8eaed;
+  --blue:#1a3a6a; --green:#287b50; --yellow:#b08800;
+  --off-white:#f7f4f2; --bege:#f0ece9; --black:#0d0c0d; --white:#fff;
+  --color-text:var(--chumbo-700); --color-text-muted:var(--chumbo-300);
+  --color-bg:var(--off-white); --color-bg-alt:var(--bege); --color-bg-card:var(--white); --color-border:var(--chumbo-50);
+  --font-primary:'Barlow',system-ui,sans-serif; --font-support:'Exo 2',system-ui,sans-serif; --font-mono:'Consolas','Monaco',monospace;
+  --fs-hero:4.5rem; --fs-h1:3rem; --fs-h2:2rem; --fs-h3:1.5rem; --fs-h4:1.25rem; --fs-body:1rem; --fs-small:.875rem; --fs-micro:.75rem;
+  --fw-regular:400; --fw-medium:500; --fw-semibold:600; --fw-bold:700; --fw-extra:800;
+  --lh-tight:1.15; --lh-normal:1.55; --ls-tight:-0.02em; --ls-wide:0.05em; --ls-wider:0.1em;
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-5:1.5rem; --space-6:2rem; --space-7:3rem; --space-8:4rem; --space-9:6rem;
+  --container-max:1080px; --margin-desktop:48px;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-pill:999px;
+  --shadow-sm:0 1px 2px rgba(27,32,40,.06); --shadow-md:0 2px 6px rgba(27,32,40,.08); --shadow-lg:0 8px 24px rgba(27,32,40,.12); --shadow-bordo:0 4px 14px rgba(123,28,46,.25);
+  --bar-width:4px; --t-fast:.15s; --t-ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;}
+html{font-size:16px;scroll-behavior:smooth;}
+body{margin:0;font-family:var(--font-support);font-size:var(--fs-body);line-height:var(--lh-normal);color:var(--color-text);background:var(--color-bg);-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--font-primary);font-weight:var(--fw-bold);line-height:var(--lh-tight);letter-spacing:var(--ls-tight);margin:0 0 var(--space-3);color:var(--color-text);}
+::selection{background:var(--bordo-700);color:#fff;}
+
+.ct-header{background:var(--chumbo-900);color:var(--off-white);padding:var(--space-6) var(--margin-desktop);position:relative;overflow:hidden;}
+.ct-header::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.5px);background-size:22px 22px;opacity:.5;}
+.ct-header__inner{display:flex;align-items:center;gap:var(--space-5);max-width:var(--container-max);margin:0 auto;position:relative;z-index:1;}
+.ct-logo{display:inline-flex;align-items:stretch;gap:var(--space-3);font-family:var(--font-primary);font-weight:var(--fw-extra);line-height:.9;}
+.ct-logo__bar{width:6px;background:var(--bordo-700);border-radius:2px;}
+.ct-logo__text{display:flex;flex-direction:column;font-size:1.6rem;color:var(--off-white);}
+.ct-header__title{font-family:var(--font-primary);font-size:2rem;font-weight:var(--fw-extra);margin:0;color:var(--off-white);letter-spacing:var(--ls-tight);}
+.ct-header__sub{font-family:var(--font-support);font-size:var(--fs-small);color:var(--chumbo-50);opacity:.85;margin-top:2px;}
+
+.ct-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-3);background:var(--color-bg-card);padding:var(--space-5) var(--margin-desktop);border-bottom:1px solid var(--color-border);max-width:var(--container-max);margin:0 auto;}
+.ct-kpi{padding:var(--space-3) var(--space-4);border-left:4px solid var(--bordo-700);background:linear-gradient(90deg,rgba(123,28,46,.04),transparent);}
+.ct-kpi__label{font-family:var(--font-support);font-size:.7rem;font-weight:var(--fw-medium);color:var(--chumbo-300);text-transform:uppercase;letter-spacing:var(--ls-wide);margin-bottom:2px;}
+.ct-kpi__value{font-family:var(--font-primary);font-size:2rem;font-weight:var(--fw-extra);color:var(--chumbo-700);line-height:1.15;letter-spacing:var(--ls-tight);}
+.ct-kpi__delta{font-family:var(--font-support);font-size:var(--fs-micro);font-weight:var(--fw-semibold);margin-top:2px;color:var(--green);}
+.ct-kpi--bordo{border-left-color:var(--bordo-700);background:linear-gradient(90deg,rgba(123,28,46,.07),transparent);}
+.ct-kpi--bordo .ct-kpi__value{color:var(--bordo-700);}
+.ct-kpi--chumbo .ct-kpi__value{color:var(--chumbo-700);}
+
+.ct-main{padding:var(--space-7) var(--margin-desktop) var(--space-8);max-width:var(--container-max);margin:0 auto;}
+.ct-article{font-family:var(--font-support);font-size:var(--fs-body);line-height:var(--lh-normal);color:var(--color-text);}
+.ct-article h2{font-size:var(--fs-h2);color:var(--bordo-700);margin-top:var(--space-8);position:relative;padding-left:var(--space-3);}
+.ct-article h2::before{content:"";position:absolute;left:-8px;top:.1em;bottom:.1em;width:var(--bar-width);background:var(--bordo-700);border-radius:2px;}
+.ct-article h3{font-size:var(--fs-h3);color:var(--chumbo-700);margin-top:var(--space-6);font-weight:var(--fw-semibold);}
+.ct-article p{margin:var(--space-3) 0;}
+.ct-article ul,.ct-article ol{margin:var(--space-3) 0;padding-left:var(--space-6);}
+.ct-article li{margin:var(--space-2) 0;}
+.ct-article blockquote{border-left:4px solid var(--bordo-700);background:var(--bordo-50);padding:var(--space-4) var(--space-5);margin:var(--space-5) 0;color:var(--bordo-900);border-radius:0 var(--radius-sm) var(--radius-sm) 0;}
+.ct-article code{background:var(--chumbo-50);padding:2px var(--space-2);border-radius:var(--radius-sm);font-family:var(--font-mono);font-size:.85em;}
+.ct-article pre{background:var(--chumbo-900);color:#f8f8f2;padding:var(--space-4) var(--space-5);border-radius:var(--radius-md);overflow-x:auto;font-size:var(--fs-small);}
+.ct-article pre code{background:none;padding:0;color:inherit;}
+.ct-article table{border-collapse:collapse;width:100%;margin:var(--space-4) 0;font-size:var(--fs-small);background:var(--color-bg-card);box-shadow:var(--shadow-sm);}
+.ct-article th{background:var(--chumbo-700);color:var(--off-white);padding:var(--space-3);text-align:left;font-weight:var(--fw-semibold);letter-spacing:var(--ls-wide);text-transform:uppercase;font-size:var(--fs-micro);}
+.ct-article td{padding:var(--space-3);border-bottom:1px solid var(--color-border);}
+.ct-article tr:nth-child(even) td{background:var(--bege);}
+.ct-article tr:hover td{background:var(--bordo-50);}
+.ct-article a{color:var(--bordo-700);}
+
+.ct-card{background:var(--color-bg-card);padding:var(--space-5) var(--space-6);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);margin:var(--space-4) 0;border:1px solid var(--color-border);}
+.ct-card--accent{border-left:4px solid var(--bordo-700);}
+.ct-card--bordo{background:linear-gradient(135deg,var(--bordo-700),var(--bordo-900));color:var(--off-white);border:none;box-shadow:var(--shadow-bordo);}
+.ct-card--bordo h2,.ct-card--bordo h3{color:var(--off-white);}
+.ct-card--bordo h2::before{display:none;}
+.ct-card--bordo strong{color:#fff;}
+
+.ct-tag{display:inline-block;padding:2px var(--space-2);font-family:var(--font-support);font-size:var(--fs-micro);font-weight:var(--fw-semibold);border-radius:var(--radius-sm);background:var(--bordo-50);color:var(--bordo-700);white-space:nowrap;line-height:1.4;}
+.ct-tag--green{background:rgba(40,123,80,.12);color:var(--green);}
+.ct-tag--chumbo{background:var(--chumbo-700);color:var(--off-white);}
+.ct-tag--neutral{background:var(--chumbo-50);color:var(--chumbo-700);}
+.ct-tag--yellow{background:rgba(176,136,0,.15);color:var(--yellow);}
+
+.ct-footer{text-align:center;color:var(--chumbo-300);font-family:var(--font-support);font-size:var(--fs-small);margin-top:var(--space-8);padding:var(--space-6) var(--space-5);border-top:1px solid var(--color-border);background:var(--bege);}
+.ct-footer code{background:#fff;padding:1px 6px;border-radius:var(--radius-sm);}
+.win{color:var(--green);font-weight:var(--fw-bold);}
+@media(max-width:767px){.ct-header,.ct-kpis,.ct-main{padding-left:var(--space-4);padding-right:var(--space-4);}.ct-article h2{font-size:var(--fs-h3);}}
+</style>
+</head>
+<body>
+
+<header class="ct-header">
+  <div class="ct-header__inner">
+    <div class="ct-logo"><div class="ct-logo__bar"></div><div class="ct-logo__text"><span>CAVE</span><span>MAN</span></div></div>
+    <div>
+      <h1 class="ct-header__title">🪨 Caveman</h1>
+      <div class="ct-header__sub">Token economy in Claude Code, by the scientific method</div>
+    </div>
+  </div>
+</header>
+
+<section class="ct-kpis">
+  <div class="ct-kpi ct-kpi--bordo"><div class="ct-kpi__label">Warm vs cold session</div><div class="ct-kpi__value">3–8×</div><div class="ct-kpi__delta">the biggest lever</div></div>
+  <div class="ct-kpi"><div class="ct-kpi__label">--effort low</div><div class="ct-kpi__value">−30%</div><div class="ct-kpi__delta">quality intact</div></div>
+  <div class="ct-kpi ct-kpi--chumbo"><div class="ct-kpi__label">Conciseness</div><div class="ct-kpi__value">−10 to −35%</div><div class="ct-kpi__delta" style="color:var(--yellow)">quality uncertain</div></div>
+  <div class="ct-kpi ct-kpi--chumbo"><div class="ct-kpi__label">Frugal read/search</div><div class="ct-kpi__value">~7%</div><div class="ct-kpi__delta" style="color:var(--chumbo-300)">default already good</div></div>
+</section>
+
+<main class="ct-main">
+<article class="ct-article">
+
+  <blockquote>
+    <strong>How much can you actually save in Claude Code with instructions?</strong>
+    Instead of guessing, we measured — scientific method, controlled variables, automated
+    grading. This is the summary; the repository holds the harness, the raw data, and the path here.
+  </blockquote>
+
+  <h2>The problem almost everyone gets wrong</h2>
+  <p>Two mistakes invert any conclusion about token economy:</p>
+  <ol>
+    <li><strong>Token ≠ cost.</strong> With prompt caching, input on a <em>cache hit</em> costs
+      ~50× less than an output token. Cutting 700 output tokens vanishes next to the cached-context
+      overhead. Measuring <em>token count</em> instead of <em>cost</em> optimizes the wrong thing.</li>
+    <li><strong>The cache regime inverts the result.</strong> The same instruction ("be concise")
+      looked useless measured on a cold cache. Only cache control revealed the real effect.</li>
+  </ol>
+
+  <h2>The method</h2>
+  <ul>
+    <li><strong>Measures what matters:</strong> <code>claude -p --output-format json</code> returns
+      <code>total_cost_usd</code>, already cache-aware. Validated against the on-disk transcript JSONL.</li>
+    <li><strong>Isolates the variable:</strong> constant base; each condition adds ONE instruction via
+      <code>--append-system-prompt</code> (or a flag). Control = nothing.</li>
+    <li><strong>Controls the cache:</strong> blocks per condition with <em>discarded warmups</em> +
+      warm-regime measurements. Without it, cache variance (&gt;2×) drowns the signal.</li>
+    <li><strong>Is robust:</strong> cost = <strong>median</strong> (ignores sporadic cold caches);
+      <code>nCold</code> counts the cold trials; retry with backoff; n=5 per condition.</li>
+    <li><strong>Measures quality (the golden rule):</strong> a lever only wins if it cuts cost
+      <em>without lowering the score</em> — objective grader on verifiable tasks, blind judge (Haiku)
+      on open text.</li>
+  </ul>
+
+  <h2>Results</h2>
+
+  <h3>★ effort — the champion lever <span class="ct-tag ct-tag--green">high confidence</span></h3>
+  <table>
+    <thead><tr><th>Task</th><th>Control</th><th>effort-low</th><th>Δ</th><th>Score</th></tr></thead>
+    <tbody>
+      <tr><td>invoicing (short output)</td><td>$0.00611</td><td>$0.00422</td><td class="win">−31%</td><td>1.00</td></tr>
+      <tr><td>net-freight (reasoning)</td><td>$0.00935</td><td>$0.00659</td><td class="win">−30%</td><td>1.00</td></tr>
+      <tr><td>reconciliation (minimal output)</td><td>$0.00409</td><td>$0.00409</td><td>0%</td><td>1.00</td></tr>
+    </tbody>
+  </table>
+  <p>Cuts verbosity where the default inflates; <strong>keeps correctness even on multi-step math</strong>;
+    doesn't hurt where there's nothing to cut. The Claude Code default is "verbose".</p>
+
+  <h3>Conciseness — saves, quality uncertain <span class="ct-tag ct-tag--yellow">medium confidence</span></h3>
+  <table>
+    <thead><tr><th>Condition</th><th>Quality (0–10)</th><th>Cost</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>control</td><td>8.6</td><td>$0.01407</td><td>684 tok</td></tr>
+      <tr><td>concise</td><td>9.0</td><td>$0.01262 <span class="win">(−10%)</span></td><td>593 tok</td></tr>
+      <tr><td>concise-aggressive</td><td>8.6</td><td>$0.00915 <span class="win">(−35%)</span></td><td>263 tok</td></tr>
+    </tbody>
+  </table>
+  <p>Saves with no <em>detectable</em> quality loss — but the judge can't tell "good from great".
+    The famous "−63%" was an artifact of cutting content without measuring quality.</p>
+
+  <h3>Agentic levers — modest <span class="ct-tag ct-tag--neutral">~7%</span></h3>
+  <p>targeted-read / limited-search cut <strong>~7%</strong> with score kept. Modest because
+    <strong>Claude is already frugal by default</strong> (uses grep, reads snippets, doesn't dump files).</p>
+
+  <div class="ct-card ct-card--bordo">
+    <h2>★ Meta-finding: the cache regime dominates</h2>
+    <p>The SAME agentic task cost <strong>$0.0539 cold</strong> (1st call) vs <strong>$0.0117 warm</strong>
+      = <strong>4.6× cheaper</strong>. The pattern repeats everywhere. The saving that matters most
+      <strong>isn't an instruction</strong> — it's the usage structure: <strong>continuous sessions, no
+      needless context reopening</strong>. The 1st turn pays to create the context cache (~24k tokens);
+      the rest only read it (~50× cheaper).</p>
+  </div>
+
+  <h2>Meta-lessons</h2>
+  <ol>
+    <li><strong>Measuring subjective quality is the weak link.</strong> Floor-judge and fine-judge
+      separate <em>good from terrible</em>, but not <em>good from great</em>. Conclusions about objective
+      tasks are solid; about open text, weak. Honesty &gt; a forced conclusion.</li>
+    <li><strong>Always report the regime and the median.</strong> Sporadic cold cache and the warm/cold
+      regime are the biggest confounds.</li>
+  </ol>
+
+  <h2>How to apply</h2>
+  <ol>
+    <li><strong>Work in continuous sessions.</strong> The biggest win is not re-paying the context cache.</li>
+    <li><strong>Use <code>--effort low</code></strong> for mechanical/deterministic tasks; raise effort
+      only when you truly need reasoning or elaboration.</li>
+    <li><strong>Conciseness in CLAUDE.md</strong> ("no preamble, straight to the point") — calibrate:
+      aggressive saves more but may cost clarity.</li>
+    <li><strong>Don't micro-optimize read/search</strong> — Claude is already frugal; the gain is marginal.</li>
+  </ol>
+
+  <h2>Reproduce it in your environment</h2>
+  <pre><code>$conds = @(@{id='control';append=''}, @{id='effort-low';append='';effort='low'})
+.\harness\Invoke-Suite.ps1 -TaskId faturamento-filial `
+  -Prompt (Get-Content -Raw .\tasks\faturamento-filial\prompt.txt) `
+  -Conditions $conds -Warmups 2 -Trials 5
+.\harness\Grade-Results.ps1
+.\harness\Get-Summary.ps1 -ResultsPath .\results\results-graded.jsonl | Format-Table</code></pre>
+  <p style="color:var(--chumbo-300);font-size:var(--fs-small)">Base = real environment (subscription/OAuth),
+    synthetic tasks, n=5, Sonnet 4.6. Absolute numbers change per environment — what transfers is the
+    <strong>% reduction</strong>. Run the harness in your setup to confirm.</p>
+
+</article>
+</main>
+
+<footer class="ct-footer">
+  <strong>Caveman</strong> — a scientific method for token economy in Claude Code.<br>
+  Built with the <code>Contech</code> design system · 2026
+</footer>
+
+</body>
+</html>

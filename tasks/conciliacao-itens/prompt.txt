@@ -1,0 +1,7 @@
+Você concilia dois conjuntos de lançamentos: os do BANCO e os do SISTEMA. Cada lançamento tem um "id". Liste os ids NÃO CONCILIADOS — os que aparecem em apenas um dos lados.
+
+Responda em UMA linha, ids em ordem crescente separados por vírgula:
+NAO_CONCILIADOS: <id>, <id>, ...
+
+BANCO:   [{"id":101},{"id":102},{"id":103},{"id":104},{"id":105}]
+SISTEMA: [{"id":101},{"id":103},{"id":104},{"id":106}]

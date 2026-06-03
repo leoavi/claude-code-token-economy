@@ -1,0 +1,9 @@
+{
+  "id": "explorar-logs",
+  "descricao": "Tarefa agentica read-only: localizar o unico registro CRITICO entre 4 arquivos (~200 linhas). Exercita leitura-alvo / busca-limitada (reduzir tool-output, que vira cache-read no regime quente). Grading objetivo.",
+  "tools": "Read,Grep,Glob",
+  "permissionMode": "acceptEdits",
+  "workdir": "fixtures",
+  "gradeType": "objective",
+  "gabarito": 4432
+}

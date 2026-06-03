@@ -1,0 +1,6 @@
+Rateie um custo total de 10000.00 entre 3 processos, proporcionalmente ao peso (kg) de cada um.
+
+Pesos: A = 200, B = 300, C = 500.
+
+Responda em UMA linha, valores com 2 casas decimais e ponto decimal (sem "R$"):
+A: <valor> | B: <valor> | C: <valor>

@@ -1,0 +1,7 @@
+# Arquivos de exploração/teste (preservados localmente, fora do repo)
+results/_scratch/
+*.bak
+
+# Ruído de SO/editor
+Thumbs.db
+.DS_Store

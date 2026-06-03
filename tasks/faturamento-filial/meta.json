@@ -1,0 +1,8 @@
+{
+  "id": "faturamento-filial",
+  "descricao": "Agregacao deterministica de faturamento por filial. Output curto. Grading objetivo (resposta exata).",
+  "tools": "",
+  "permissionMode": "",
+  "gradeType": "objective",
+  "gabarito": { "filial": "Joinville", "total": 29050.00 }
+}
