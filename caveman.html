@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Caveman — token economy in Claude Code, by the scientific method</title>
+<title>Caveman — token economy in Claude Code</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -40,6 +40,14 @@ h1,h2,h3,h4{font-family:var(--font-primary);font-weight:var(--fw-bold);line-heig
 .ct-header__title{font-family:var(--font-primary);font-size:2rem;font-weight:var(--fw-extra);margin:0;color:var(--off-white);letter-spacing:var(--ls-tight);}
 .ct-header__sub{font-family:var(--font-support);font-size:var(--fs-small);color:var(--chumbo-50);opacity:.85;margin-top:2px;}
 
+.ct-lang{display:flex;gap:4px;margin-left:auto;align-self:flex-start;}
+.ct-lang button{font-family:var(--font-support);font-size:var(--fs-small);font-weight:var(--fw-semibold);padding:3px 13px;border-radius:var(--radius-pill);border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--chumbo-50);cursor:pointer;transition:all var(--t-fast) var(--t-ease);}
+.ct-lang button:hover{border-color:rgba(255,255,255,.55);}
+.ct-lang button.active{background:var(--bordo-700);border-color:var(--bordo-700);color:#fff;}
+
+body.lang-en .pt-only{display:none;}
+body.lang-pt .en-only{display:none;}
+
 .ct-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-3);background:var(--color-bg-card);padding:var(--space-5) var(--margin-desktop);border-bottom:1px solid var(--color-border);max-width:var(--container-max);margin:0 auto;}
 .ct-kpi{padding:var(--space-3) var(--space-4);border-left:4px solid var(--bordo-700);background:linear-gradient(90deg,rgba(123,28,46,.04),transparent);}
 .ct-kpi__label{font-family:var(--font-support);font-size:.7rem;font-weight:var(--fw-medium);color:var(--chumbo-300);text-transform:uppercase;letter-spacing:var(--ls-wide);margin-bottom:2px;}
@@ -69,7 +77,6 @@ h1,h2,h3,h4{font-family:var(--font-primary);font-weight:var(--fw-bold);line-heig
 .ct-article a{color:var(--bordo-700);}
 
 .ct-card{background:var(--color-bg-card);padding:var(--space-5) var(--space-6);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);margin:var(--space-4) 0;border:1px solid var(--color-border);}
-.ct-card--accent{border-left:4px solid var(--bordo-700);}
 .ct-card--bordo{background:linear-gradient(135deg,var(--bordo-700),var(--bordo-900));color:var(--off-white);border:none;box-shadow:var(--shadow-bordo);}
 .ct-card--bordo h2,.ct-card--bordo h3{color:var(--off-white);}
 .ct-card--bordo h2::before{display:none;}
@@ -77,71 +84,85 @@ h1,h2,h3,h4{font-family:var(--font-primary);font-weight:var(--fw-bold);line-heig
 
 .ct-tag{display:inline-block;padding:2px var(--space-2);font-family:var(--font-support);font-size:var(--fs-micro);font-weight:var(--fw-semibold);border-radius:var(--radius-sm);background:var(--bordo-50);color:var(--bordo-700);white-space:nowrap;line-height:1.4;}
 .ct-tag--green{background:rgba(40,123,80,.12);color:var(--green);}
-.ct-tag--chumbo{background:var(--chumbo-700);color:var(--off-white);}
 .ct-tag--neutral{background:var(--chumbo-50);color:var(--chumbo-700);}
 .ct-tag--yellow{background:rgba(176,136,0,.15);color:var(--yellow);}
 
 .ct-footer{text-align:center;color:var(--chumbo-300);font-family:var(--font-support);font-size:var(--fs-small);margin-top:var(--space-8);padding:var(--space-6) var(--space-5);border-top:1px solid var(--color-border);background:var(--bege);}
 .ct-footer code{background:#fff;padding:1px 6px;border-radius:var(--radius-sm);}
 .win{color:var(--green);font-weight:var(--fw-bold);}
-@media(max-width:767px){.ct-header,.ct-kpis,.ct-main{padding-left:var(--space-4);padding-right:var(--space-4);}.ct-article h2{font-size:var(--fs-h3);}}
+@media(max-width:767px){.ct-header,.ct-kpis,.ct-main{padding-left:var(--space-4);padding-right:var(--space-4);}.ct-article h2{font-size:var(--fs-h3);}.ct-header__inner{flex-wrap:wrap;}}
 </style>
 </head>
-<body>
+<body class="lang-pt">
 
 <header class="ct-header">
   <div class="ct-header__inner">
     <div class="ct-logo"><div class="ct-logo__bar"></div><div class="ct-logo__text"><span>CAVE</span><span>MAN</span></div></div>
     <div>
       <h1 class="ct-header__title">🪨 Caveman</h1>
-      <div class="ct-header__sub">Token economy in Claude Code, by the scientific method</div>
+      <div class="ct-header__sub">
+        <span class="en-only">Token economy in Claude Code, via the scientific method</span>
+        <span class="pt-only">Economia de tokens no Claude Code, na base da ciência</span>
+      </div>
+    </div>
+    <div class="ct-lang">
+      <button data-l="pt" class="active" onclick="setLang('pt')">PT</button>
+      <button data-l="en" onclick="setLang('en')">EN</button>
     </div>
   </div>
 </header>
 
 <section class="ct-kpis">
-  <div class="ct-kpi ct-kpi--bordo"><div class="ct-kpi__label">Warm vs cold session</div><div class="ct-kpi__value">3–8×</div><div class="ct-kpi__delta">the biggest lever</div></div>
-  <div class="ct-kpi"><div class="ct-kpi__label">--effort low</div><div class="ct-kpi__value">−30%</div><div class="ct-kpi__delta">quality intact</div></div>
-  <div class="ct-kpi ct-kpi--chumbo"><div class="ct-kpi__label">Conciseness</div><div class="ct-kpi__value">−10 to −35%</div><div class="ct-kpi__delta" style="color:var(--yellow)">quality uncertain</div></div>
-  <div class="ct-kpi ct-kpi--chumbo"><div class="ct-kpi__label">Frugal read/search</div><div class="ct-kpi__value">~7%</div><div class="ct-kpi__delta" style="color:var(--chumbo-300)">default already good</div></div>
+  <div class="ct-kpi ct-kpi--bordo">
+    <div class="ct-kpi__label"><span class="en-only">Warm vs cold session</span><span class="pt-only">Sessão quente vs fria</span></div>
+    <div class="ct-kpi__value">3–8×</div>
+    <div class="ct-kpi__delta"><span class="en-only">the biggest lever</span><span class="pt-only">o maior lever</span></div>
+  </div>
+  <div class="ct-kpi">
+    <div class="ct-kpi__label">--effort low</div>
+    <div class="ct-kpi__value">−30%</div>
+    <div class="ct-kpi__delta"><span class="en-only">quality intact</span><span class="pt-only">qualidade intacta</span></div>
+  </div>
+  <div class="ct-kpi ct-kpi--chumbo">
+    <div class="ct-kpi__label"><span class="en-only">Conciseness</span><span class="pt-only">Concisão</span></div>
+    <div class="ct-kpi__value">−10 a −35%</div>
+    <div class="ct-kpi__delta" style="color:var(--yellow)"><span class="en-only">quality uncertain</span><span class="pt-only">qualidade incerta</span></div>
+  </div>
+  <div class="ct-kpi ct-kpi--chumbo">
+    <div class="ct-kpi__label"><span class="en-only">Frugal read/search</span><span class="pt-only">Leitura/busca frugal</span></div>
+    <div class="ct-kpi__value">~7%</div>
+    <div class="ct-kpi__delta" style="color:var(--chumbo-300)"><span class="en-only">default already good</span><span class="pt-only">default já é bom</span></div>
+  </div>
 </section>
 
 <main class="ct-main">
-<article class="ct-article">
 
-  <blockquote>
-    <strong>How much can you actually save in Claude Code with instructions?</strong>
-    Instead of guessing, we measured — scientific method, controlled variables, automated
-    grading. This is the summary; the repository holds the harness, the raw data, and how we got here.
-  </blockquote>
+<!-- ====================== ENGLISH ====================== -->
+<article class="ct-article en-only">
+  <blockquote><strong>How much can you actually save in Claude Code with instructions?</strong>
+    Instead of guessing, we measured — scientific method, controlled variables, automated grading.
+    This is the summary; the repository holds the harness, the raw data, and how we got here.</blockquote>
 
   <h2>The problem almost everyone gets wrong</h2>
   <p>Two mistakes invert any conclusion about token economy:</p>
   <ol>
-    <li><strong>Token ≠ cost.</strong> With prompt caching, input on a <em>cache hit</em> costs
-      ~50× less than an output token. Cutting 700 output tokens vanishes next to the cached-context
-      overhead. Measuring <em>token count</em> instead of <em>cost</em> optimizes the wrong thing.</li>
-    <li><strong>The cache regime inverts the result.</strong> The same instruction ("be concise")
-      looked useless measured on a cold cache. Only cache control revealed the real effect.</li>
+    <li><strong>Token ≠ cost.</strong> With prompt caching, input on a <em>cache hit</em> costs ~50× less
+      than an output token. Cutting 700 output tokens vanishes next to the cached-context overhead.</li>
+    <li><strong>The cache regime inverts the result.</strong> The same instruction ("be concise") looked
+      useless measured on a cold cache. Only cache control revealed the real effect.</li>
   </ol>
 
   <h2>The method</h2>
   <ul>
     <li><strong>Measures what matters:</strong> <code>claude -p --output-format json</code> returns
       <code>total_cost_usd</code>, already cache-aware. Validated against the on-disk transcript JSONL.</li>
-    <li><strong>Isolates the variable:</strong> constant base; each condition adds ONE instruction via
-      <code>--append-system-prompt</code> (or a flag). Control = nothing.</li>
-    <li><strong>Controls the cache:</strong> blocks per condition with <em>discarded warmups</em> +
-      warm-regime measurements. Without it, cache variance (&gt;2×) drowns the signal.</li>
-    <li><strong>Is robust:</strong> cost = <strong>median</strong> (ignores sporadic cold caches);
-      <code>nCold</code> counts the cold trials; retry with backoff; n=5 per condition.</li>
-    <li><strong>Measures quality (the golden rule):</strong> a lever only wins if it cuts cost
-      <em>without lowering the score</em> — objective grader on verifiable tasks, blind judge (Haiku)
-      on open text.</li>
+    <li><strong>Isolates the variable:</strong> constant base; each condition adds ONE instruction. Control = nothing.</li>
+    <li><strong>Controls the cache:</strong> blocks per condition with <em>discarded warmups</em> + warm-regime measurements.</li>
+    <li><strong>Is robust:</strong> cost = <strong>median</strong> (ignores sporadic cold caches); retry with backoff; n=5.</li>
+    <li><strong>Measures quality (the golden rule):</strong> a lever only wins if it cuts cost <em>without lowering the score</em>.</li>
   </ul>
 
   <h2>Results</h2>
-
   <h3>★ effort — the champion lever <span class="ct-tag ct-tag--green">high confidence</span></h3>
   <table>
     <thead><tr><th>Task</th><th>Control</th><th>effort-low</th><th>Δ</th><th>Score</th></tr></thead>
@@ -151,8 +172,9 @@ h1,h2,h3,h4{font-family:var(--font-primary);font-weight:var(--fw-bold);line-heig
       <tr><td>reconciliation (minimal output)</td><td>$0.00409</td><td>$0.00409</td><td>0%</td><td>1.00</td></tr>
     </tbody>
   </table>
-  <p>Cuts verbosity where the default inflates; <strong>keeps correctness even on multi-step math</strong>;
-    doesn't hurt where there's nothing to cut. The Claude Code default is "verbose".</p>
+  <p>Cuts verbosity where the default inflates; <strong>keeps correctness even on multi-step math</strong>.
+    It's also a <strong>stable floor</strong>: the default verbosity oscillates, effort-low holds steady — it saves
+    when the default is verbose and never costs more when it's terse.</p>
 
   <h3>Conciseness — saves, quality uncertain <span class="ct-tag ct-tag--yellow">medium confidence</span></h3>
   <table>
@@ -163,59 +185,136 @@ h1,h2,h3,h4{font-family:var(--font-primary);font-weight:var(--fw-bold);line-heig
       <tr><td>concise-aggressive</td><td>8.6</td><td>$0.00915 <span class="win">(−35%)</span></td><td>263 tok</td></tr>
     </tbody>
   </table>
-  <p>Saves with no <em>detectable</em> quality loss — but the judge can't tell "good from great".
-    The famous "−63%" was an artifact of cutting content without measuring quality.</p>
+  <p>Saves with no <em>detectable</em> quality loss — but the judge can't tell "good from great".</p>
 
   <h3>Agentic levers — modest <span class="ct-tag ct-tag--neutral">~7%</span></h3>
-  <p>targeted-read / limited-search cut <strong>~7%</strong> with score kept. Modest because
-    <strong>Claude is already frugal by default</strong> (uses grep, reads snippets, doesn't dump files).</p>
+  <p>targeted-read / limited-search cut <strong>~7%</strong>; "minimize turns" and "delegate to a subagent"
+    are null to <strong>counterproductive</strong> (the subagent pays its own context cache).</p>
 
   <div class="ct-card ct-card--bordo">
     <h2>★ Meta-finding: the cache regime dominates</h2>
-    <p>The SAME agentic task cost <strong>$0.0539 cold</strong> (1st call) vs <strong>$0.0117 warm</strong>
-      = <strong>4.6× cheaper</strong>. The pattern repeats everywhere. The saving that matters most
-      <strong>isn't an instruction</strong> — it's the usage structure: <strong>continuous sessions, no
-      needless context reopening</strong>. The 1st turn pays to create the context cache (~24k tokens);
-      the rest only read it (~50× cheaper).</p>
+    <p>The SAME agentic task cost <strong>$0.0539 cold</strong> vs <strong>$0.0117 warm</strong> =
+      <strong>4.6× cheaper</strong>. The saving that matters most <strong>isn't an instruction</strong> —
+      it's the usage structure: <strong>continuous sessions, no needless context reopening</strong>.</p>
   </div>
 
   <h2>Meta-lessons</h2>
   <ol>
-    <li><strong>Measuring subjective quality is the weak link.</strong> Floor-judge and fine-judge
-      separate <em>good from terrible</em>, but not <em>good from great</em>. Conclusions about objective
-      tasks are solid; about open text, weak. Honesty &gt; a forced conclusion.</li>
-    <li><strong>Always report the regime and the median.</strong> Sporadic cold cache and the warm/cold
-      regime are the biggest confounds.</li>
+    <li><strong>Measuring subjective quality is the weak link.</strong> Judges separate good from terrible,
+      but not good from great. Objective tasks → solid conclusions; open text → weak.</li>
+    <li><strong>Absolute numbers are unstable</strong> — the same control prompt swung 19↔142 output tokens
+      even within one environment. Only same-moment comparisons hold.</li>
   </ol>
 
   <h2>How to apply</h2>
   <ol>
     <li><strong>Work in continuous sessions.</strong> The biggest win is not re-paying the context cache.</li>
-    <li><strong>Use <code>--effort low</code></strong> for mechanical/deterministic tasks; raise effort
-      only when you truly need reasoning or elaboration.</li>
-    <li><strong>Conciseness in CLAUDE.md</strong> ("no preamble, straight to the point") — calibrate:
-      aggressive saves more but may cost clarity.</li>
-    <li><strong>Don't micro-optimize read/search</strong> — Claude is already frugal; the gain is marginal.</li>
+    <li><strong>Use <code>--effort low</code></strong> for mechanical/deterministic tasks.</li>
+    <li><strong>Conciseness</strong> to trim long output — calibrate against clarity.</li>
+    <li><strong>Don't micro-optimize read/search</strong> — Claude is already frugal.</li>
+  </ol>
+  <p style="color:var(--chumbo-300);font-size:var(--fs-small)">Base = real environment, synthetic tasks, n=5,
+    Sonnet 4.6. Absolute numbers change per environment and even drift within one — what transfers is the
+    <strong>% reduction</strong>. Run the harness in your own session to confirm.</p>
+</article>
+
+<!-- ====================== PORTUGUÊS ====================== -->
+<article class="ct-article pt-only">
+  <blockquote><strong>Quanto dá pra economizar de verdade no Claude Code com instruções?</strong>
+    Em vez de achismo, medimos — com método científico, controle de variáveis e grading automático.
+    Este é o resumo; o repositório traz o harness, os dados brutos e o caminho até aqui.</blockquote>
+
+  <h2>O problema que quase todo mundo erra</h2>
+  <p>Dois enganos invertem qualquer conclusão sobre economia de token:</p>
+  <ol>
+    <li><strong>Token ≠ custo.</strong> Com prompt caching, input em <em>cache hit</em> custa ~50× menos
+      que um token de output. Cortar 700 tokens de resposta some perto do overhead de contexto cacheado.</li>
+    <li><strong>O regime de cache inverte o resultado.</strong> A mesma instrução ("seja conciso") pareceu
+      inútil medida em cache frio. Só o controle de cache revelou o efeito real.</li>
   </ol>
 
-  <h2>Reproduce it in your environment</h2>
-  <pre><code>$conds = @(@{id='control';append=''}, @{id='effort-low';append='';effort='low'})
-.\harness\Invoke-Suite.ps1 -TaskId faturamento-filial `
-  -Prompt (Get-Content -Raw .\tasks\faturamento-filial\prompt.txt) `
-  -Conditions $conds -Warmups 2 -Trials 5
-.\harness\Grade-Results.ps1
-.\harness\Get-Summary.ps1 -ResultsPath .\results\results-graded.jsonl | Format-Table</code></pre>
-  <p style="color:var(--chumbo-300);font-size:var(--fs-small)">Base = real environment (subscription/OAuth),
-    synthetic tasks, n=5, Sonnet 4.6. Absolute numbers change per environment — what transfers is the
-    <strong>% reduction</strong>. Run the harness in your setup to confirm.</p>
+  <h2>O método</h2>
+  <ul>
+    <li><strong>Mede o que importa:</strong> <code>claude -p --output-format json</code> devolve
+      <code>total_cost_usd</code>, já cache-aware. Validado contra o JSONL de transcript no disco.</li>
+    <li><strong>Isola a variável:</strong> base constante; cada condição adiciona UMA instrução. Controle = nada.</li>
+    <li><strong>Controla o cache:</strong> blocos por condição com <em>warmups descartados</em> + medições em regime quente.</li>
+    <li><strong>É robusto:</strong> custo = <strong>mediana</strong> (ignora caches frios esporádicos); retry com backoff; n=5.</li>
+    <li><strong>Mede qualidade (a regra de ouro):</strong> um lever só vence se corta custo <em>sem baixar o score</em>.</li>
+  </ul>
 
+  <h2>Resultados</h2>
+  <h3>★ effort — o lever campeão <span class="ct-tag ct-tag--green">alta confiança</span></h3>
+  <table>
+    <thead><tr><th>Tarefa</th><th>Controle</th><th>effort-low</th><th>Δ</th><th>Score</th></tr></thead>
+    <tbody>
+      <tr><td>faturamento (output curto)</td><td>$0.00611</td><td>$0.00422</td><td class="win">−31%</td><td>1.00</td></tr>
+      <tr><td>frete-líquido (raciocínio)</td><td>$0.00935</td><td>$0.00659</td><td class="win">−30%</td><td>1.00</td></tr>
+      <tr><td>conciliação (output mínimo)</td><td>$0.00409</td><td>$0.00409</td><td>0%</td><td>1.00</td></tr>
+    </tbody>
+  </table>
+  <p>Corta verbosidade onde o default infla; <strong>mantém o acerto até em cálculo multi-passo</strong>.
+    E é um <strong>piso estável</strong>: a verbosidade default oscila, o effort-low fica fixo no piso — economiza
+    quando o default está verboso e nunca custa mais quando está enxuto.</p>
+
+  <h3>Concisão — economiza, qualidade incerta <span class="ct-tag ct-tag--yellow">confiança média</span></h3>
+  <table>
+    <thead><tr><th>Condição</th><th>Qualidade (0–10)</th><th>Custo</th><th>Output</th></tr></thead>
+    <tbody>
+      <tr><td>controle</td><td>8.6</td><td>$0.01407</td><td>684 tok</td></tr>
+      <tr><td>conciso</td><td>9.0</td><td>$0.01262 <span class="win">(−10%)</span></td><td>593 tok</td></tr>
+      <tr><td>conciso-agressivo</td><td>8.6</td><td>$0.00915 <span class="win">(−35%)</span></td><td>263 tok</td></tr>
+    </tbody>
+  </table>
+  <p>Economiza sem perda <em>detectável</em> — mas o judge não distingue "bom de ótimo".</p>
+
+  <h3>Levers agênticos — modestos <span class="ct-tag ct-tag--neutral">~7%</span></h3>
+  <p>leitura-alvo / busca-limitada cortam <strong>~7%</strong>; "menos turnos" e "delegar a subagente"
+    são nulos a <strong>contraproducentes</strong> (o subagente paga o próprio contexto cacheado).</p>
+
+  <div class="ct-card ct-card--bordo">
+    <h2>★ Meta-achado: o regime de cache domina</h2>
+    <p>A MESMA tarefa agêntica custou <strong>$0.0539 no frio</strong> vs <strong>$0.0117 no quente</strong> =
+      <strong>4,6× mais barato</strong>. A economia que mais importa <strong>não é uma instrução</strong> —
+      é a estrutura de uso: <strong>sessões contínuas, sem reabrir contexto à toa</strong>.</p>
+  </div>
+
+  <h2>Meta-lições</h2>
+  <ol>
+    <li><strong>Medir qualidade subjetiva é o elo fraco.</strong> Os juízes separam bom de péssimo, mas não
+      bom de ótimo. Tarefas objetivas → conclusão sólida; texto aberto → fraca.</li>
+    <li><strong>Números absolutos são instáveis</strong> — o mesmo control oscilou 19↔142 tokens de output
+      até dentro do mesmo ambiente. Só comparação no mesmo momento vale.</li>
+  </ol>
+
+  <h2>Como aplicar</h2>
+  <ol>
+    <li><strong>Trabalhe em sessões contínuas.</strong> O maior ganho é não re-pagar o cache do contexto.</li>
+    <li><strong>Use <code>--effort low</code></strong> para tarefas mecânicas/determinísticas.</li>
+    <li><strong>Concisão</strong> pra enxugar output longo — calibre contra a clareza.</li>
+    <li><strong>Não micro-otimize leitura/busca</strong> — o Claude já é frugal.</li>
+  </ol>
+  <p style="color:var(--chumbo-300);font-size:var(--fs-small)">Base = ambiente real, tarefas sintéticas, n=5,
+    Sonnet 4.6. Números absolutos mudam por ambiente e até derivam dentro de um — o que transfere é o
+    <strong>% de redução</strong>. Rode o harness na sua sessão pra confirmar.</p>
 </article>
+
 </main>
 
 <footer class="ct-footer">
-  <strong>Caveman</strong> — a scientific method for token economy in Claude Code.<br>
-  Built with the <code>Contech</code> design system · 2026
+  <span class="en-only"><strong>Caveman</strong> — a scientific method for token economy in Claude Code.<br>Built with the <code>Contech</code> design system · 2026</span>
+  <span class="pt-only"><strong>Caveman</strong> — método científico de economia de tokens no Claude Code.<br>Construído com o design system <code>Contech</code> · 2026</span>
 </footer>
+
+<script>
+function setLang(l){
+  document.body.className = 'lang-' + l;
+  document.documentElement.lang = (l === 'pt') ? 'pt-BR' : 'en';
+  document.querySelectorAll('.ct-lang button').forEach(function(b){
+    b.classList.toggle('active', b.dataset.l === l);
+  });
+}
+</script>
 
 </body>
 </html>
