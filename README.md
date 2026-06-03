@@ -1,4 +1,4 @@
-# 🪨 Caveman — token economy in Claude Code, by the scientific method
+# 🪨 Caveman — token economy in Claude Code, via the scientific method
 
 > *Spend tokens like a caveman: only the essential.*
 >
@@ -27,7 +27,7 @@ Ordered by impact (measured, not guessed):
 
 \* *lower confidence because measuring subjective quality is hard — see [meta-lessons](#meta-lessons).*
 
-**The mother lesson:** the biggest waste isn't a verbose instruction — it's **paying to
+**The core lesson:** the biggest waste isn't a verbose instruction — it's **paying to
 re-create the context cache** every time you reopen a session. The first turn of a
 session costs 3–8× the following ones.
 
@@ -107,7 +107,7 @@ to create the context cache (~24k tokens); the rest only read it (~50× cheaper)
 
 ## Meta-lessons
 
-1. **Measuring subjective quality is the weak link.** A floor-judge (binary) and a fine-judge
+1. **Measuring subjective quality is the weak link.** A coarse judge (binary) and a fine judge
    (0–10) both separate *good from terrible*, but not *good from great* — they compress
    everything at the top. Conclusions about **objective** tasks are solid; about **open text**, weak.
 2. **Always report the regime and the median.** Sporadic cold cache and the warm/cold regime

@@ -23,14 +23,14 @@ package it as a reusable instruction + a public community repo?
   `--exclude-dynamic-system-prompt-sections`.
 
 **The turn (cache confound):**
-- 1st proof (no cache control) suggested "be concise" doesn't save — control and concise tied
+- 1st run (no cache control) suggested "be concise" doesn't save — control and concise tied
   on cost despite 5× less output.
 - The variance was huge (>2× between identical trials). Cause: cache state (warm/cold) dominated
   cost, and each `--append-system-prompt` has its own cache key.
 - Redesigned (`Invoke-Suite.ps1`): blocks per condition with discarded warmups + warm-regime
   measurement. cvPct dropped from >100% to 5–11%.
 - With cache controlled, the result INVERTED: conciseness cuts 63% of cost in the warm regime.
-  The 1st conclusion was wrong from measuring in the wrong cache regime. Hence the two-regime
+  The 1st conclusion was wrong because it measured in the wrong cache regime. Hence the two-regime
   framework (FINDINGS 0.2).
 
 **Lesson that becomes a repo chapter:** measuring token economy without controlling the cache

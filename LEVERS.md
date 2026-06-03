@@ -12,12 +12,12 @@ Mechanism:
 
 | id | mechanism | hypothesis / result | status |
 |---|---|---|---|
-| `conciso` | append | −10% (mild) to −35% (aggressive) on long output; no detectable quality loss (but judge is weakly discriminating) | ◑ saves, quality uncertain |
+| `conciso` | append | −10% (mild) to −35% (aggressive) on long output; no detectable quality loss (but the judge discriminates weakly) | ◑ saves, quality uncertain |
 | `nao-ecoar` | append | "don't repeat data/files already in context" cuts output | to test |
 | `leitura-alvo` | append | ~7% in exploration; default already frugal | ◑ modest gain |
 | `busca-limitada` | append | ~7% in exploration; default already frugal | ◑ modest gain |
 | `menos-turnos` | append | "batch actions; minimize round-trips" → fewer turns re-paying context | to test |
-| `delegar-subagente` | append | "delegate broad searches to a subagent" keeps the dump out of main context | to test |
+| `delegar-subagente` | append | "delegate broad searches to a subagent" keeps the dump out of the main context | to test |
 
 ## ❄️ Cold regime — base-context cache-creation dominates turn 1
 
@@ -37,7 +37,7 @@ Mechanism:
 
 - `append` levers are testable on any task. Those depending on tool use
   (`leitura-alvo`, `busca-limitada`, `menos-turnos`, `delegar-subagente`) need **agentic**
-  tasks — they enter once an agentic task (read-only or sandboxed) exists.
+  tasks — they apply once an agentic task (read-only or sandboxed) exists.
 - `flag` levers require extending the harness to accept per-condition flags (effort,
   exclude-dynamic).
 - **One lever at a time** (isolate the variable); combine winners in Phase 3.

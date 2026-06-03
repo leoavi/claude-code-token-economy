@@ -35,12 +35,12 @@ cold-regime cost for analysis.
 
 ### Finding 0.2 — Two cost regimes
 
-The base-context cost shows up in two forms, with ~50× different prices:
+The base-context cost shows up in two forms, ~50× apart in price:
 
 | Regime | When | Dominant cost driver | Lever that attacks it |
 |---|---|---|---|
 | ❄️ Cold | 1st turn of the session | context cache **creation** (~$3.75/M Sonnet) | shrink CLAUDE.md/system; `--exclude-dynamic-system-prompt-sections` |
-| 🔥 Warm | following turns | cache **read** (~$0.30/M) + **output** (~$15/M) | conciseness; fewer turns; less tool-output |
+| 🔥 Warm | following turns | cache **read** (~$0.30/M) + **output** (~$15/M) | conciseness; fewer turns; less tool output |
 
 Sanity check (control, warm regime): `9736 cacheRead × $0.30/M + 903 output × $15/M ≈ $0.003
 + $0.0135 ≈ $0.017` ✓. Output dominates the warm cost.
@@ -115,7 +115,7 @@ The mean gets polluted (conciliacao effort-low: mean $0.0089 vs median $0.0041).
 
 ### `exclude-dynamic` (flag) — no effect in the warm regime
 $0.00606 → $0.00609 (invoicing). In a single session the cache is already well reused; the flag
-serves cross-session/machine reuse. Filed for the cold regime.
+helps with cross-session/machine reuse. Filed for the cold regime.
 
 ### `conciso` (append) — saves, quality uncertain
 
